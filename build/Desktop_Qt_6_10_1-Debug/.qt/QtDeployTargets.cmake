@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_RiskRlSimulation_FILE /home/seube/Bureau/Maths/M1 ISUP/RiskRl/build/Desktop_Qt_6_10_1-Debug/RiskRlSimulation)
+set(__QT_DEPLOY_TARGET_RiskRlSimulation_TYPE EXECUTABLE)

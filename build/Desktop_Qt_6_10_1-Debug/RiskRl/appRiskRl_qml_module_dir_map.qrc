@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file alias="/qt/qml/RiskRl">/home/seube/Bureau/Maths/M1 ISUP/RiskRl/build/Desktop_Qt_6_10_1-Debug/RiskRl</file>
+
+  </qresource>
+</RCC>

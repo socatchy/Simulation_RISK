@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/qt/qml/Tete_sans_corps">
+    <file alias="qmldir">/home/seube/Bureau/Maths/M1 ISUP/RiskRl/build/Desktop_Qt_6_10_1-Debug/Tete_sans_corps/Tete_sans_corps/qmldir</file>
+  </qresource>
+</RCC>
+

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Q-Learning Training - Win Rate</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a2e; color: #eee; }
+        .container { max-width: 900px; margin: 0 auto; }
+        h1 { text-align: center; color: #00d4ff; }
+        .stats { display: flex; justify-content: space-around; margin: 20px 0; }
+        .stat-box { background: #16213e; padding: 15px 25px; border-radius: 10px; text-align: center; }
+        .stat-value { font-size: 24px; font-weight: bold; color: #00d4ff; }
+        .stat-label { font-size: 12px; color: #888; }
+        canvas { background: #16213e; border-radius: 10px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 Q-Learning Training - Risk AI</h1>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-value">1000</div>
+                <div class="stat-label">Parties jouées</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">61.0%</div>
+                <div class="stat-label">Win Rate Final</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">52.0%</div>
+                <div class="stat-label">Win Rate Initial</div>
+            </div>
+        </div>
+        <canvas id="chart"></canvas>
+    </div>
+    <script>
+        const ctx = document.getElementById('chart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [100,200,300,400,500,600,700,800,900,1000],
+                datasets: [{
+                    label: 'Win Rate (%)',
+                    data: [52.0,46.0,44.0,48.0,63.0,54.0,50.0,52.0,47.0,61.0],
+                    borderColor: '#00d4ff',
+                    backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 2,
+                    pointHoverRadius: 6
+                }, {
+                    label: 'Baseline (33%)',
+                    data: Array(10).fill(33.33),
+                    borderColor: '#ff6b6b',
+                    borderDash: [5, 5],
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Évolution du Win Rate pendant l\'entraînement',
+                        color: '#eee',
+                        font: { size: 16 }
+                    },
+                    legend: { labels: { color: '#eee' } }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Parties jouées', color: '#eee' },
+                        ticks: { color: '#888' },
+                        grid: { color: '#333' }
+                    },
+                    y: {
+                        title: { display: true, text: 'Win Rate (%)', color: '#eee' },
+                        ticks: { color: '#888' },
+                        grid: { color: '#333' },
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
